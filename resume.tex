@@ -1,0 +1,171 @@
+\documentclass[]{resume-openfont}
+
+\pagestyle{fancy}
+\resetHeaderAndFooter
+
+%--------------------------------------------------------------
+% Convenience command - make it easy to fill template
+
+% Create job position command. Parameters: company, position, location, when
+\newcommand{\resumeHeading}[4]{\runsubsection{\uppercase{#1}}\descript{ | #2}\hfill\location{#3 | #4}\fakeNewLine}
+
+% Create education heading. Parameters: Name, degree, location, when
+\newcommand{\educationHeading}[4]{\runsubsection{#1}\hspace*{\fill}  \location{#3 | #4}\\
+\descript{#2}\fakeNewLine}
+
+% Create project heading. Parameters: Name, link, Tech stack
+\newcommand{\projectHeading}[3]{\Project{#1}{#2}
+\descript{#3}\\}
+
+\newcommand{\projectHeadingWithDate}[4]{\Project{#1}{#2}
+\descript{#3 | #4}\\}
+
+% Parameters: courses
+\newcommand{\courseWork}[1]{\textbf{Relevant Coursework:} #1}
+
+% Parameters: courses
+\newcommand{\teacherAssistant}[1]{\textbf{Teaching Assistant (TA):} #1}
+
+% Honors
+\newcommand{\honors}[1]{\textbf{Honors:} #1}
+
+% GPA
+\newcommand{\gpa}[1]{\textbf{GPA:} #1}
+
+ 
+%--------------------------------------------------------------
+\begin{document}
+
+%--------------------------------------------------------------
+%     Profile
+%--------------------------------------------------------------
+\newcommand{\yourName}{Daniel Rand}
+% How you want it to show up on the resume
+\newcommand{\yourWebsite}{Personal Website}
+% vs how you want it to show up. If it's the same you can just replace "\yourWebsiteLink" with "yourWebsite"
+\newcommand{\yourWebsiteLink}{https://danielrand.github.io/}
+\newcommand{\yourEmail}{danielrand23@gmail.com}
+\newcommand{\yourPhone}{(917) 370-2071}
+\newcommand{\githubUserName}{danielrand}
+\newcommand{\linkedInUserName}{daniel-rand}
+
+% An alternate profile section 
+% \alignProfileTable
+% \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+%     \ralewayBold{\href{\yourWebsiteLink}{\Large \yourName}} & 
+%     Email : \href{mailto:\yourEmail}{\yourEmail}
+%     \\
+%     \href{https://github.com/\githubUserName}{GitHub://\githubUserName} & 
+%     Mobile : \yourPhone
+%     \\
+%     \href{https://www.linkedin.com/in/\linkedInUserName}{LinkedIn://\linkedInUserName} & Website : \href{\yourWebsiteLink}{\yourWebsite}
+%     \\
+% \end{tabular*}
+
+\begin{center}
+    \Large \scshape \latoRegular{\yourName} \\ \vspace{1pt}
+    \small \href{mailto:\yourEmail}{\underline{\yourEmail}}  $|$  \yourPhone $|$ 
+    \href{https://www.linkedin.com/in/\linkedInUserName}{\underline{linkedIn/\linkedInUserName}} $|$
+    \href{https://github.com/\githubUserName}{\underline{github/\githubUserName}} 
+    $|$ \href{\yourWebsiteLink}{\underline{\yourWebsite}}
+\end{center}
+
+%--------------------------------------------------------------
+%     Experience
+%--------------------------------------------------------------
+
+\section{Work Experience} 
+\resumeHeading{Roivant Sciences}{Rotational Technology Analyst}{New York, NY}{July 2020 – Present}
+\begin{table}[h]
+    \renewcommand{\arraystretch}{0}
+    \begin{tabular}{m{3.5cm} m{15cm} }
+        \descript{Platform Engineering} &
+        \begin{itemize}
+            \item Devised and deployed a scalable data pipeline in \textbf{AWS} which listens to social media sources gathering competitive intelligence to deliver to data scientists at various pharmaceutical companies
+            \item Contributed to the creation of an internal \textbf{AWS} based data platform 
+       \end{itemize} \\
+        \descript{Digital Innovation} & 
+        \begin{itemize}
+            \item Developed a chatbot to deliver relevant insights to pharmaceutical sales-reps in the field
+            \item Utilized \textbf{SpaCy NLP} to improve accuracy of named entity recognition by 17\%
+            \item Built \textbf{machine learning} models to predict patient behavior
+        \end{itemize} \\ 
+        \descript{Software Engineering} & 
+        \begin{itemize}
+            \item Designed and developed a \textbf{Django API} for a patient recruitment tool, which resulted in the publication of \underlinedLink{https://pypi.org/project/django-dataclasses/}{django-dataclasses}, an \textbf{open source} library enabling easy validation of API schemas
+            \item Maintained automated DAG workflows to pull and load datasets onto a \textbf{GCP} based data platform
+        \end{itemize} \\
+        \descript{Data Engineering} &
+        \begin{itemize}
+            \item Acted as Lead Data Engineer for a startup subsidiary and architected a \textbf{Snowflake} backend database for a clinical trial intelligence product
+            \item Improved the response time of data retrieving API calls by 5x
+        \end{itemize} \\
+        \descript{Data Analysis (Office of the CIO)} &
+        \begin{itemize}
+            \item Optimized internal cost allocations tracking by automating the collection and processing of people-time financial data using \textbf{SQL} and \textbf{Python}
+        \end{itemize}
+    \end{tabular} 
+\end{table}
+
+\sectionsep
+
+\resumeHeading{Check Point Software}{Software Engineer - Intern }{Tel Aviv, Israel}{Summer 2019}
+\begin{bullets}
+    \item Integrated within Application Control and Intrusion Prevention System (IPS) \textbf{scrum} teams
+\end{bullets}
+\sectionsep
+
+\resumeHeading{Leap Consulting Group}{Software Engineer - Intern}{Elmwood Park, NJ}{Dec 2018 – May 2019}
+\begin{bullets}
+    \item Designed \textbf{test automation} processes for an \textbf{Android} product to allow hearing-impaired individuals to participate in videoconferences
+\end{bullets}
+\sectionsep
+
+%--------------------------------------------------------------
+%     Projects
+%--------------------------------------------------------------
+\section{Projects}
+
+\projectHeading{Wordle Solver}{https://github.com/danielrand/wordle-solver}{Python}
+A python based engine that optimally solves the popular word game, Wordle
+\sectionsep
+
+\projectHeading{COVID-19 Infection Modeling}{https://github.com/danielrand/Covid-19-NYC-Lockdown-Sim/blob/master/COVID-19-NYC-Lockdown-Sim.ipynb}{Python, Jupyter Notebook, Mathematical Modeling }
+A mathematical model of NYC's initial COVID-19 case count trajectory accounting for alternate lockdown scenarios
+\sectionsep
+% Example using bullets and dates 
+% \projectHeadingWithDate{Hogwart\textquotesingle{}s Library Management System}{https://github.com/Aarif123456/hogwartslibrary}{PHP, JavaScript, HTML, CSS, MySQL}{Aug 2019}
+% \begin{bullets}
+    % \item A full-stack library management system, where users can manage books and holds on their accounts. Users can search the library\textquotesingle{}s catalogue, which has every book mentioned in the Harry Potter series. The system distinguishes between 4 users. For examples, librarians who can also check or return books on behalf of users.\\
+% \end{bullets}
+% \sectionsep
+  
+  %--------------------------------------------------------------
+%     Education
+%--------------------------------------------------------------
+\section{Education}
+% Put school first and degree second if your school is reputable
+\educationHeading{Bachelor of Science in Computer Science, Minor in Mathematics}{City University of New York, Queens College}{Flushing, NY}{2016 – 2020}
+
+{Received the Philip Drummond Memorial Award for Excellence in Computer Science}
+
+{\runsubsection{GPA: 3.99} |}
+\teacherAssistant{Design and Analysis of Algorithms} 
+
+\sectionsep
+
+%--------------------------------------------------------------
+%     Skills
+%--------------------------------------------------------------
+\section{Skills}
+\begin{skillList}
+    \singleItem{Languages:}{Python, Java, C++, SQL, HTML, JavaScript, CSS, Lisp}
+    \\
+    \singleItem{Technologies:}{Git, AWS (S3,IAM,Athena,Kinesis,Sagemaker,EC2...) GCP, Jira, Docker, Pandas, Django, Flyway, Snowflake, Terraform(IAC)}
+    \\
+    \singleItem{Operating Systems:}{Mac OSX, MS Windows, Android, iOS, Unix/Linux}
+    \\
+    \singleItem{Additional Skills:}{ML, NLP, Algorithms, Data Structures, Agile, Demoing/Communication, Mobile Development, Microsoft Office}
+\end{skillList}
+
+\end{document}
